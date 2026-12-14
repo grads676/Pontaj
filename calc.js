@@ -24,13 +24,15 @@
     { code: 'DEL', label: 'Delegat',                  kind: 'leave' },
     { code: 'CPT', label: 'Concediu Paternal',        kind: 'leave' },
     { code: 'IP',  label: 'Învoire plătită',          kind: 'leave' },
-    { code: 'R',   label: 'Recuperare (din ore reportate)', kind: 'other' },
+    { code: 'LS',  label: 'Liber Sport',              kind: 'other' },
     { code: 'NP',  label: 'Neplanificat',             kind: 'other' },
+    { code: 'R',   label: 'Recuperare (din ore reportate)', kind: 'other' },
   ];
   const BY_CODE = Object.fromEntries(TYPES.map(t => [t.code, t]));
   const LEAVE_CODES = TYPES.filter(t => t.kind === 'leave').map(t => t.code);
   const ALL_CODES = TYPES.map(t => t.code).concat(['L']); // L = zi liberă setată explicit
-  const TALLY_CODES = ['CO','COS','CM','CP','MIS','DEL','CPT','IP','NP'];
+  const TALLY_CODES = ['CO','COS','CM','CP','MIS','DEL','CPT','IP','LS','NP'];
+  const YEARLY_RESET = ['CO', 'COS'];   // zilele de CO și COS nu se adună de pe un an pe altul
   const DEFAULT_HOURS = 12;
   const NIGHT_EDGE_HOURS = 4;   // noapte 20–08 începută în ultima zi a lunii: 20:00–24:00 = 4 h în luna curentă, restul trece în luna următoare
   const SHIFT_HOURS_MAX = 24;
@@ -96,14 +98,16 @@
   const defaultHours = (code, date) => (code === 'N' && date && lastDayOfMonth(date) ? NIGHT_EDGE_HOURS : DEFAULT_HOURS);
   // ---- Zi ----
   // user = { history:[{from,tura}], entries:{ 'YYYY-MM-DD': {t,h?} }, startMonth, opening }
+  const liveEntry = (user, date) => { const e = (user.entries || {})[date]; return e && !e.x ? e : null; };
   function baseInfo(user, date) {
-    const e = (user.entries || {})[date];
+    const e = liveEntry(user, date);
     const tura = turaAt(user.history, date);
     const auto = tura ? phase(tura, date) : null;
     let code = null, hours = 0, manual = false;
     if (e) { manual = true; code = e.t === 'L' ? null : e.t; }
     else if (auto) code = auto;
     if (code === 'Z' || code === 'N') hours = e && typeof e.h === 'number' ? e.h : defaultHours(code, date);
+    else if (e && e.t === 'L' && typeof e.h === 'number') hours = e.h;      // ore adăugate într-o zi liberă
     const cur = currentTura(user.history);
     const prev = (code === 'Z' || code === 'N') && tura && cur && tura !== cur; // provine din tura anterioară
     return { date, day: +date.slice(8, 10), dow: dow(date), holiday: holidayName(date), off: isOff(date),
@@ -131,8 +135,8 @@
       if (!off) workdays++;
       const di = dayInfo(user, s);
       if (di.extra) { shiftHours += di.extra; if (off) sdsl += di.extra; }
-      if (di.code === 'Z' || di.code === 'N') { shiftHours += di.hours; if (off) sdsl += di.hours; }
-      else if (di.code === 'R') r++;
+      if (di.hours > 0) { shiftHours += di.hours; if (off) sdsl += di.hours; }
+      if (di.code === 'R') r++;
       else if (LEAVE_CODES.includes(di.code) && !off) leaveWork++;
     }
     const norm = (workdays - leaveWork) * 8;
@@ -158,7 +162,7 @@
     const z = () => Object.fromEntries(TALLY_CODES.map(c => [c, 0]));
     const out = { month: z(), year: z(), total: z() };
     for (const [date, e] of Object.entries(user.entries || {})) {
-      if (!TALLY_CODES.includes(e.t)) continue;
+      if (e.x || !TALLY_CODES.includes(e.t)) continue;
       const m = monthOf(date);
       if (m < start || m > mk0) continue;
       out.total[e.t]++;
@@ -177,13 +181,36 @@
     return out;
   }
   function validEntry(e) {
-    if (!e || typeof e !== 'object' || !ALL_CODES.includes(e.t)) return false;
+    if (!e || typeof e !== 'object') return false;
+    if (e.u !== undefined && !(typeof e.u === 'number' && isFinite(e.u))) return false;
+    if (e.x === true) return e.t === undefined && e.h === undefined;      // zi ștearsă (piatră de mormânt), păstrată pentru sincronizare
+    if (!ALL_CODES.includes(e.t)) return false;
     if (e.h !== undefined && !(typeof e.h === 'number' && isFinite(e.h) && e.h >= 0 && e.h <= SHIFT_HOURS_MAX)) return false;
-    if (e.h !== undefined && e.t !== 'Z' && e.t !== 'N') return false;
+    if (e.h !== undefined && e.t !== 'Z' && e.t !== 'N' && e.t !== 'L') return false;
     return true;
   }
 
-  return { MONTHS, DAYS_LONG, DAYS_SHORT, TYPES, BY_CODE, LEAVE_CODES, ALL_CODES, TALLY_CODES, DEFAULT_HOURS, NIGHT_EDGE_HOURS, defaultHours, SHIFT_HOURS_MAX,
+  // Îmbinarea a două copii ale datelor (telefon ↔ server ↔ alt dispozitiv): pe fiecare zi câștigă cea mai recentă modificare;
+  // setările (tura, luna de start, ore reportate) vin din copia cu cel mai recent metaTs. Rezultatul e același indiferent de ordine.
+  const META = ['name', 'email', 'startMonth', 'opening', 'history', 'metaTs'];
+  function mergeDocs(a, b) {
+    const pickMeta = (a.metaTs || 0) !== (b.metaTs || 0) ? ((b.metaTs || 0) > (a.metaTs || 0) ? b : a)
+      : (JSON.stringify(META.map(k => a[k])) <= JSON.stringify(META.map(k => b[k])) ? a : b);
+    const out = {}; for (const k of META) if (pickMeta[k] !== undefined) out[k] = pickMeta[k];
+    out.entries = {};
+    for (const k of new Set([...Object.keys(a.entries || {}), ...Object.keys(b.entries || {})])) {
+      const x = (a.entries || {})[k], y = (b.entries || {})[k];
+      out.entries[k] = !x ? y : !y ? x : (y.u || 0) !== (x.u || 0) ? ((y.u || 0) > (x.u || 0) ? y : x) : (JSON.stringify(x) <= JSON.stringify(y) ? x : y);
+    }
+    return out;
+  }
+  function validDoc(d) {
+    return !!d && typeof d === 'object' && typeof d.name === 'string' && isMonth(d.startMonth) && typeof d.opening === 'number' && isFinite(d.opening) &&
+      Array.isArray(d.history) && d.history.length > 0 && d.history.every(h => h && isDate(h.from) && [1, 2, 3, 4].includes(h.tura)) &&
+      !!d.entries && typeof d.entries === 'object' && Object.keys(d.entries).length <= 8000 && Object.entries(d.entries).every(([k, e]) => isDate(k) && validEntry(e));
+  }
+
+  return { mergeDocs, validDoc, liveEntry, YEARLY_RESET, MONTHS, DAYS_LONG, DAYS_SHORT, TYPES, BY_CODE, LEAVE_CODES, ALL_CODES, TALLY_CODES, DEFAULT_HOURS, NIGHT_EDGE_HOURS, defaultHours, SHIFT_HOURS_MAX,
            pad, ymd, parse, addDays, diffDays, dow, daysInMonth, isDate, isMonth, monthOf, addMonths, monthsBetween,
            easter, holidays, holidayName, isOff, isWorkday, phase, turaAt, currentTura, dayInfo, monthDates,
            monthCalc, monthCalcChained, tallies, rangeDates, validEntry };

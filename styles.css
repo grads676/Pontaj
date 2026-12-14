@@ -7,7 +7,7 @@
   --CM-bg:#fcdcdc; --CM-fg:#962020; --CP-bg:#d8e7ff; --CP-fg:#1b3f9e;
   --MIS-bg:#ecdcff; --MIS-fg:#68239f; --DEL-bg:#e9f2bd; --DEL-fg:#46600a;
   --CPT-bg:#cdeef8; --CPT-fg:#0b6480; --IP-bg:#fddfc4; --IP-fg:#92440a;
-  --R-bg:#dfe2e8; --R-fg:#2f3a48; --NP-bg:#f4f6f9; --NP-fg:#4b5868; --L-bg:transparent; --L-fg:var(--muted);
+  --LH-bg:#e3e8ef; --LH-fg:#334155; --LS-bg:#eadfd2; --LS-fg:#6b4423; --R-bg:#dfe2e8; --R-fg:#2f3a48; --NP-bg:#f4f6f9; --NP-fg:#4b5868; --L-bg:transparent; --L-fg:var(--muted);
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
@@ -19,7 +19,7 @@
     --CM-bg:#4d1b1b; --CM-fg:#ffb0b0; --CP-bg:#16316b; --CP-fg:#b4d0ff;
     --MIS-bg:#3b1f5c; --MIS-fg:#dcb9ff; --DEL-bg:#3a4510; --DEL-fg:#d3e98a;
     --CPT-bg:#0f3b4c; --CPT-fg:#8fdcf2; --IP-bg:#4d2c10; --IP-fg:#ffc796;
-    --R-bg:#2f3947; --R-fg:#d3dae4; --NP-bg:#1a212b; --NP-fg:#9aa7b5;
+    --LH-bg:#2b3544; --LH-fg:#cbd5e1; --LS-bg:#3d2f22; --LS-fg:#e8cdb0; --R-bg:#2f3947; --R-fg:#d3dae4; --NP-bg:#1a212b; --NP-fg:#9aa7b5;
   }
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -78,7 +78,7 @@ button{cursor:pointer}
 .t-CM{--bg-t:var(--CM-bg);--fg-t:var(--CM-fg)} .t-CP{--bg-t:var(--CP-bg);--fg-t:var(--CP-fg)}
 .t-MIS{--bg-t:var(--MIS-bg);--fg-t:var(--MIS-fg)} .t-DEL{--bg-t:var(--DEL-bg);--fg-t:var(--DEL-fg)}
 .t-CPT{--bg-t:var(--CPT-bg);--fg-t:var(--CPT-fg)} .t-IP{--bg-t:var(--IP-bg);--fg-t:var(--IP-fg)}
-.t-R{--bg-t:var(--R-bg);--fg-t:var(--R-fg)} .t-NP{--bg-t:var(--NP-bg);--fg-t:var(--NP-fg)}
+.t-LH{--bg-t:var(--LH-bg);--fg-t:var(--LH-fg)} .t-LS{--bg-t:var(--LS-bg);--fg-t:var(--LS-fg)} .t-R{--bg-t:var(--R-bg);--fg-t:var(--R-fg)} .t-NP{--bg-t:var(--NP-bg);--fg-t:var(--NP-fg)}
 
 .legend{display:flex;flex-wrap:wrap;gap:6px 10px;margin:12px 0 4px;font-size:12px;color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:5px}
@@ -161,3 +161,8 @@ ul.hist{margin:6px 0 0;padding:0 0 0 18px;font-size:13px;color:var(--muted)}
 .loading{display:grid;place-items:center;min-height:60vh;color:var(--muted)}
 @media (min-width:600px){.page{padding-top:8px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.auth details.srv{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
+.auth details summary{font-weight:700;font-size:14px;cursor:pointer;min-height:28px}
+.banner.auth u{cursor:pointer}
+.tally td .z{color:var(--muted)}
