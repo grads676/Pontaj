@@ -71,12 +71,15 @@
   }
   function setUser(u) { S.user = u; const d = Local.load(); if (d) { d.user = u; Local.save(d); } }
 
+  // Statistică de utilizare (Google Analytics): doar numele evenimentului, fără email, nume sau date de pontaj.
+  function trackLogged() { try { if (typeof window.gtag === 'function') window.gtag('event', 'utilizator_logat'); } catch {} }
+
   // ---------- pornire ----------
   async function boot() {
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('./sw.js').catch(() => {});
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});   // să nu fie șterse datele de browser
     const d = Local.load();
-    if (d && d.user && store.get('pontaj.session') === '1') { S.user = d.user; initMonth(); return renderMain(); }
+    if (d && d.user && store.get('pontaj.session') === '1') { S.user = d.user; initMonth(); renderMain(); trackLogged(); return; }
     renderAuth();
   }
   function initMonth() {
@@ -105,7 +108,7 @@
         <div><label class="lab" for="f-open">Ore reportate la început (opțional)</label><input class="inp" id="f-open" type="number" inputmode="decimal" step="0.5" value="0"></div>` : ''}
         <div class="err" id="auth-err" role="alert">${esc(err)}</div>
         <button class="btn pri" type="submit" id="auth-go">${reg ? 'Creează contul' : 'Intră în cont'}</button>
-        <p class="note">${reg ? 'Creezi contul o singură dată. Datele rămân doar pe acest dispozitiv; nu se trimit pe niciun server. Aplicația funcționează fără internet.' : 'Datele sunt salvate pe acest dispozitiv.'}</p>
+        <p class="note">${reg ? 'Creezi contul o singură dată. Datele de pontaj rămân doar pe acest dispozitiv. Aplicația funcționează fără internet; când are conexiune, trimite doar statistici de utilizare (Google Analytics), fără datele tale.' : 'Datele sunt salvate pe acest dispozitiv.'}</p>
         ${reg ? '<button type="button" class="btn" id="restore-first" style="flex:none;font-size:14px">Am o copie de rezervă — o restaurez</button>' : '<button type="button" class="btn" id="forgot" style="flex:none;font-size:13px">Am uitat parola</button>'}
       </form>
     </div>`;
@@ -136,7 +139,7 @@
           const d = Local.load();
           if (!d || d.user.email !== email || !(await checkPw(password, d.pass))) throw { message: 'Email sau parolă incorecte.' };
         }
-        store.set('pontaj.session', '1'); S.user = Local.load().user; initMonth(); renderMain();
+        store.set('pontaj.session', '1'); S.user = Local.load().user; initMonth(); renderMain(); trackLogged();
       } catch (er) { errEl.textContent = er.message; btn.disabled = false; }
     };
   }
