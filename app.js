@@ -72,7 +72,15 @@
   function setUser(u) { S.user = u; const d = Local.load(); if (d) { d.user = u; Local.save(d); } }
 
   // Statistică de utilizare (Google Analytics): doar numele evenimentului, fără email, nume sau date de pontaj.
-  function trackLogged() { try { if (typeof window.gtag === 'function') window.gtag('event', 'utilizator_logat'); } catch {} }
+ function trackLogged() {
+  try {
+    if (typeof window.gtag === 'function' && S.user) {
+      window.gtag('event', 'utilizator_logat', {
+        'nume_utilizator': S.user.name
+      });
+    }
+  } catch {}
+}
 
   // ---------- pornire ----------
   async function boot() {
