@@ -6,20 +6,863 @@
 <title>Pontaj</title>
 <meta name="theme-color" content="#0b3d91">
 <meta name="description" content="Pontaj ture 12/24 și 12/48 — calendar, ore, reportare și evidența concediilor.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pontaj">
-<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/png;base64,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">
+<style>
+:root{
+  --bg:#f3f4f7; --card:#ffffff; --ink:#14202b; --muted:#5b6876; --line:#dfe3e9; --accent:#0b3d91; --accent-ink:#ffffff;
+  --off:#eceff4; --danger:#c0262d; --good:#15803d; --warn:#b45309; --shadow:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.06);
+  --prev-bg:#ffd9ec; --prev-fg:#9d174d; --prev-line:#db2777;
+  --Z-bg:#ffefbf; --Z-fg:#7a4b00;   --N-bg:#dcdcff; --N-fg:#32279c;
+  --CO-bg:#d3f4e0; --CO-fg:#14602f; --COS-bg:#c9f1ee; --COS-fg:#0b625d;
+  --CM-bg:#fcdcdc; --CM-fg:#962020; --CP-bg:#d8e7ff; --CP-fg:#1b3f9e;
+  --MIS-bg:#ecdcff; --MIS-fg:#68239f; --DEL-bg:#e9f2bd; --DEL-fg:#46600a;
+  --CPT-bg:#cdeef8; --CPT-fg:#0b6480; --IP-bg:#fddfc4; --IP-fg:#92440a;
+  --LH-bg:#e3e8ef; --LH-fg:#334155; --LS-bg:#eadfd2; --LS-fg:#6b4423; --R-bg:#dfe2e8; --R-fg:#2f3a48; --NP-bg:#f4f6f9; --NP-fg:#4b5868; --L-bg:transparent; --L-fg:var(--muted);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1319; --card:#171e27; --ink:#e8edf3; --muted:#9aa7b5; --line:#2a3440; --accent:#6ea0ff; --accent-ink:#06142e;
+    --off:#1d2530; --danger:#ff8b8b; --good:#6ee7a0; --warn:#fbbf6a; --shadow:none;
+    --prev-bg:#4a1632; --prev-fg:#ffb3d6; --prev-line:#f472b6;
+    --Z-bg:#4a3900; --Z-fg:#ffd873; --N-bg:#26266b; --N-fg:#c3c3ff;
+    --CO-bg:#133d25; --CO-fg:#8df0b4; --COS-bg:#0f3d3a; --COS-fg:#7fe8e0;
+    --CM-bg:#4d1b1b; --CM-fg:#ffb0b0; --CP-bg:#16316b; --CP-fg:#b4d0ff;
+    --MIS-bg:#3b1f5c; --MIS-fg:#dcb9ff; --DEL-bg:#3a4510; --DEL-fg:#d3e98a;
+    --CPT-bg:#0f3b4c; --CPT-fg:#8fdcf2; --IP-bg:#4d2c10; --IP-fg:#ffc796;
+    --LH-bg:#2b3544; --LH-fg:#cbd5e1; --LS-bg:#3d2f22; --LS-fg:#e8cdb0; --R-bg:#2f3947; --R-fg:#d3dae4; --NP-bg:#1a212b; --NP-fg:#9aa7b5;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;
+  padding-bottom:env(safe-area-inset-bottom)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.page{max-width:520px;margin:0 auto;padding:0 12px 48px}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---- bară sus ---- */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(env(safe-area-inset-top) + 10px) 0 8px;display:flex;align-items:center;gap:6px}
+.top h1{flex:1;margin:0;text-align:center;font-size:19px;font-weight:700;letter-spacing:-.01em;text-transform:capitalize}
+.top h1 small{display:block;font-size:12px;font-weight:500;color:var(--muted);text-transform:none;letter-spacing:0}
+.ib{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;box-shadow:var(--shadow)}
+.ib:disabled{opacity:.35;cursor:default}
+.ib svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.subbar{display:flex;gap:8px;align-items:center;margin:2px 0 10px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;min-height:36px}
+.chip b{color:var(--accent)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--card);padding:2px;margin-left:auto}
+.seg button{border:0;background:transparent;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--muted);min-height:32px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.banner{background:var(--card);border:1px solid var(--warn);color:var(--warn);border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:10px}
+
+/* ---- calendar ---- */
+.cal{display:grid;gap:4px;touch-action:pan-y}
+.cal.v{grid-template-columns:30px repeat(var(--w),minmax(0,1fr))}
+.cal.c{grid-template-columns:repeat(7,minmax(0,1fr))}
+.dl{display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--muted);min-height:20px}
+.cal.v .dl{justify-content:start}
+.dl.we{color:var(--danger)}
+.cell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:60px;padding:14px 1px 3px;
+  border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.cell.void{visibility:hidden}
+.cell.spill{border:1.5px dashed var(--N-fg)}
+.cell.spill .cd{font-size:14px}
+.cell .dn{position:absolute;top:3px;left:6px;font-size:11px;font-weight:700;color:var(--muted)}
+.cell .cd{font-size:17px;font-weight:800;line-height:1}
+.cell .ch{font-size:11px;line-height:1;font-variant-numeric:tabular-nums;opacity:.9}
+.cell .tag{position:absolute;top:3px;right:4px;font-size:9px;font-weight:800;line-height:1;color:var(--prev-fg)}
+.cell.off{background:var(--off)}
+.cell.hol .dn{color:var(--danger)}
+.cell.hol::after{content:"";position:absolute;top:4px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--danger)}
+.cell.has{border-color:transparent;background:var(--bg-t);color:var(--fg-t)}
+.cell.has .dn{color:inherit;opacity:.75}
+.cell.prev{background:var(--prev-bg);color:var(--prev-fg);border:2px dashed var(--prev-line)}
+.cell.prev.hol::after{display:none}
+.cell.today{box-shadow:0 0 0 2px var(--accent)}
+.cell.manual:not(.prev)::before{content:"";position:absolute;bottom:4px;right:5px;width:5px;height:5px;border-radius:1px;background:currentColor;opacity:.55}
+.cell.t-NP{border:1px dashed var(--muted)}
+.cell:focus-visible,.ib:focus-visible,.chip:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.t-Z{--bg-t:var(--Z-bg);--fg-t:var(--Z-fg)} .t-N{--bg-t:var(--N-bg);--fg-t:var(--N-fg)}
+.t-CO{--bg-t:var(--CO-bg);--fg-t:var(--CO-fg)} .t-COS{--bg-t:var(--COS-bg);--fg-t:var(--COS-fg)}
+.t-CM{--bg-t:var(--CM-bg);--fg-t:var(--CM-fg)} .t-CP{--bg-t:var(--CP-bg);--fg-t:var(--CP-fg)}
+.t-MIS{--bg-t:var(--MIS-bg);--fg-t:var(--MIS-fg)} .t-DEL{--bg-t:var(--DEL-bg);--fg-t:var(--DEL-fg)}
+.t-CPT{--bg-t:var(--CPT-bg);--fg-t:var(--CPT-fg)} .t-IP{--bg-t:var(--IP-bg);--fg-t:var(--IP-fg)}
+.t-LH{--bg-t:var(--LH-bg);--fg-t:var(--LH-fg)} .t-LS{--bg-t:var(--LS-bg);--fg-t:var(--LS-fg)} .t-R{--bg-t:var(--R-bg);--fg-t:var(--R-fg)} .t-NP{--bg-t:var(--NP-bg);--fg-t:var(--NP-fg)}
+
+.legend{display:flex;flex-wrap:wrap;gap:6px 10px;margin:12px 0 4px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.sw{display:inline-grid;place-items:center;min-width:22px;height:20px;border-radius:6px;font-size:11px;font-weight:800;padding:0 4px;background:var(--bg-t);color:var(--fg-t)}
+.sw.prev{background:var(--prev-bg);color:var(--prev-fg);border:1.5px dashed var(--prev-line)}
+
+/* ---- carduri ---- */
+h2{font-size:15px;margin:22px 2px 8px;font-weight:700}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:var(--shadow)}
+.stat .l{font-size:12px;color:var(--muted);font-weight:600}
+.stat .v{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:13px;font-weight:600;color:var(--muted);margin-left:2px}
+.stat .s{font-size:12px;color:var(--muted);margin-top:2px}
+.stat.hi{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.stat.hi .l,.stat.hi .s,.stat.hi .v small{color:inherit;opacity:.85}
+.stat.wide{grid-column:1/-1}
+.pos{color:var(--good)} .neg{color:var(--danger)} .warnc{color:var(--warn)}
+table.tally{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);font-variant-numeric:tabular-nums}
+.tally th,.tally td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);font-size:14px}
+.tally th:first-child,.tally td:first-child{text-align:left}
+.tally th{font-size:12px;color:var(--muted);font-weight:700;background:var(--off)}
+.tally tr:last-child td{border-bottom:0}
+.tally td:first-child{display:flex;align-items:center;gap:8px}
+.tally td.z{color:var(--muted)}
+.foot{font-size:12px;color:var(--muted);margin:10px 2px}
+
+/* ---- sheet (jos) ---- */
+.scrim{position:fixed;inset:0;background:rgba(5,10,20,.5);z-index:20;opacity:0;transition:opacity .18s}
+.scrim.on{opacity:1}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;max-width:520px;margin:0 auto;background:var(--card);border-radius:20px 20px 0 0;
+  padding:8px 16px calc(16px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;transform:translateY(100%);transition:transform .2s ease-out;box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+.sheet.on{transform:none}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:4px auto 10px}
+.sheet h3{margin:0;font-size:18px;line-height:1.25}
+.sheet .sub{font-size:13px;color:var(--muted);margin:2px 0 12px}
+.badge{display:inline-block;background:var(--prev-bg);color:var(--prev-fg);border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700}
+.badge.hol{background:var(--CM-bg);color:var(--CM-fg)}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ty{display:flex;flex-direction:column;align-items:center;gap:3px;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 4px;min-height:62px;font-size:11px;line-height:1.15;text-align:center;color:var(--muted)}
+.ty b{display:inline-grid;place-items:center;min-width:34px;height:24px;border-radius:7px;font-size:13px;background:var(--bg-t,var(--off));color:var(--fg-t,var(--ink))}
+.ty[aria-pressed="true"]{border-color:var(--accent);color:var(--ink);font-weight:700}
+.field{margin-top:14px}
+.field label,.lab{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.step{display:flex;align-items:center;gap:8px}
+.step button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:24px;font-weight:700}
+.step input{flex:1;min-width:0;text-align:center;font-size:22px;font-weight:800;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.step .u{font-size:14px;color:var(--muted)}
+.inp{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:16px}
+.note{font-size:13px;color:var(--muted);margin:8px 0 0}
+.note.err{color:var(--danger)}
+.row{display:flex;gap:8px;margin-top:16px}
+.btn{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.dng{color:var(--danger)}
+.btn.rst{width:100%;flex:none;margin-top:10px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:default}
+.turas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.turas button{height:56px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:20px;font-weight:800}
+.turas button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+ul.hist{margin:6px 0 0;padding:0 0 0 18px;font-size:13px;color:var(--muted)}
+.menuitem{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;text-align:left;border:0;border-top:1px solid var(--line);background:transparent;padding:14px 2px;font-weight:600;min-height:50px}
+.menuitem:first-of-type{border-top:0}
+
+/* ---- autentificare ---- */
+.auth{max-width:420px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 28px) 16px 40px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.brand img{width:48px;height:48px;border-radius:12px}
+.brand h1{margin:0;font-size:24px;letter-spacing:-.02em}
+.brand p{margin:0;color:var(--muted);font-size:13px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--off);border-radius:12px;padding:3px;margin-bottom:14px}
+.tabs button{border:0;background:transparent;border-radius:10px;min-height:42px;font-weight:700;color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.auth form{display:flex;flex-direction:column;gap:12px}
+.auth .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.auth .err{color:var(--danger);font-size:14px;min-height:20px}
+#toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-20px);background:#111b27;color:#fff;border-radius:12px;padding:10px 16px;font-size:14px;z-index:40;opacity:0;pointer-events:none;transition:all .2s;max-width:90vw}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.bad{background:#a3211f}
+.loading{display:grid;place-items:center;min-height:60vh;color:var(--muted)}
+@media (min-width:600px){.page{padding-top:8px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.auth details.srv{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
+.auth details summary{font-weight:700;font-size:14px;cursor:pointer;min-height:28px}
+.banner.auth u{cursor:pointer}
+.tally td .z{color:var(--muted)}
+
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YXHMDJYTSE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YXHMDJYTSE');
+</script>
 </head>
 <body>
 <div id="app" aria-live="polite"></div>
 <div id="sheet-root"></div>
 <div id="toast" role="status"></div>
 <noscript>Aplicația are nevoie de JavaScript.</noscript>
-<script src="calc.js"></script>
-<script src="app.js"></script>
+<script>
+/* Logica de calcul a pontajului — partajată între aplicație (browser) și server (validare).
+   Reproduce formulele din fișierul Excel "Planificare": normă, ore efectuate, ore suplimentare,
+   ore reportate, SDSL și evidența concediilor. Utilizatorul NU poate modifica aceste calcule;
+   poate modifica doar zilele din calendar (intrările). */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.Calc = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  const MONTHS = ['ianuarie','februarie','martie','aprilie','mai','iunie','iulie','august','septembrie','octombrie','noiembrie','decembrie'];
+  const DAYS_LONG = ['Luni','Marți','Miercuri','Joi','Vineri','Sâmbătă','Duminică'];
+  const DAYS_SHORT = ['Lu','Ma','Mi','Jo','Vi','Sâ','Du'];
+
+  // Tipuri de zi. kind: shift = tură (cu ore), leave = absență care scade norma, other = doar evidență
+  const TYPES = [
+    { code: 'Z',   label: 'Tură de zi (08–20)',      kind: 'shift' },
+    { code: 'N',   label: 'Tură de noapte (20–08)',  kind: 'shift' },
+    { code: 'CO',  label: 'Concediu de odihnă',       kind: 'leave' },
+    { code: 'COS', label: 'Concediu suplimentar',     kind: 'leave' },
+    { code: 'CM',  label: 'Concediu medical',         kind: 'leave' },
+    { code: 'CP',  label: 'Curs profesional',         kind: 'leave' },
+    { code: 'MIS', label: 'Misiune',                  kind: 'leave' },
+    { code: 'DEL', label: 'Delegat',                  kind: 'leave' },
+    { code: 'CPT', label: 'Concediu Paternal',        kind: 'leave' },
+    { code: 'IP',  label: 'Învoire plătită',          kind: 'leave' },
+    { code: 'LS',  label: 'Liber Sport',              kind: 'other' },
+    { code: 'NP',  label: 'Neplanificat',             kind: 'other' },
+    { code: 'R',   label: 'Recuperare (din ore reportate)', kind: 'other' },
+  ];
+  const BY_CODE = Object.fromEntries(TYPES.map(t => [t.code, t]));
+  const LEAVE_CODES = TYPES.filter(t => t.kind === 'leave').map(t => t.code);
+  const ALL_CODES = TYPES.map(t => t.code).concat(['L']); // L = zi liberă setată explicit
+  const TALLY_CODES = ['CO','COS','CM','CP','MIS','DEL','CPT','IP','LS','NP'];
+  const YEARLY_RESET = ['CO', 'COS'];   // zilele de CO și COS nu se adună de pe un an pe altul
+  const DEFAULT_HOURS = 12;
+  const NIGHT_EDGE_HOURS = 4;   // noapte 20–08 începută în ultima zi a lunii: 20:00–24:00 = 4 h în luna curentă, restul trece în luna următoare
+  const SHIFT_HOURS_MAX = 24;
+  const ANCHOR = '2027-01-01';
+  // decalajul ciclului de 4 zile (0=zi, 1=noapte, 2,3=liber) pentru fiecare tură, ancorat pe 01.01.2027:
+  // tura 3 noapte 01 | tura 4 zi 01, noapte 02 | tura 1 zi 02, noapte 03 | tura 2 zi 03, noapte 04
+  const TURA_OFFSET = { 1: 3, 2: 2, 3: 1, 4: 0 };
+
+  const pad = n => String(n).padStart(2, '0');
+  const ymd = (y, m, d) => y + '-' + pad(m) + '-' + pad(d);
+  const parse = s => ({ y: +s.slice(0, 4), m: +s.slice(5, 7), d: +s.slice(8, 10) });
+  const toUTC = s => { const p = parse(s); return Date.UTC(p.y, p.m - 1, p.d); };
+  const fromUTC = t => { const x = new Date(t); return ymd(x.getUTCFullYear(), x.getUTCMonth() + 1, x.getUTCDate()); };
+  const addDays = (s, n) => fromUTC(toUTC(s) + n * 86400000);
+  const diffDays = (a, b) => Math.round((toUTC(a) - toUTC(b)) / 86400000);
+  const dow = s => (new Date(toUTC(s)).getUTCDay() + 6) % 7; // 0 = luni … 6 = duminică
+  const daysInMonth = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const isDate = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && fromUTC(toUTC(s)) === s;
+  const isMonth = s => typeof s === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(s);
+  const monthOf = s => s.slice(0, 7);
+  const addMonths = (mk, n) => { const y = +mk.slice(0, 4), m = +mk.slice(5, 7) - 1 + n; return ymd(y + Math.floor(m / 12), ((m % 12) + 12) % 12 + 1, 1).slice(0, 7); };
+  const monthsBetween = (a, b) => (+b.slice(0, 4) - +a.slice(0, 4)) * 12 + (+b.slice(5, 7) - +a.slice(5, 7));
+
+  // Paștele ortodox (algoritmul Meeus, calendar iulian + 13 zile pentru 1900–2099)
+  function easter(y) {
+    const a = y % 4, b = y % 7, c = y % 19, d = (19 * c + 15) % 30, e = (2 * a + 4 * b - d + 34) % 7;
+    const s = d + e + 114, m = Math.floor(s / 31), day = (s % 31) + 1;
+    return addDays(ymd(y, m, day), 13);
+  }
+  const holCache = {};
+  function holidays(y) {
+    if (holCache[y]) return holCache[y];
+    const e = easter(y), h = {};
+    h[ymd(y, 1, 1)] = 'Anul Nou'; h[ymd(y, 1, 2)] = 'A doua zi de Anul Nou';
+    h[ymd(y, 1, 6)] = 'Botezul Domnului'; h[ymd(y, 1, 7)] = 'Sf. Ioan Botezătorul';
+    h[ymd(y, 1, 24)] = 'Ziua Unirii Principatelor Române';
+    h[addDays(e, -2)] = 'Vinerea Mare'; h[e] = 'Paștele ortodox'; h[addDays(e, 1)] = 'A doua zi de Paște';
+    h[ymd(y, 5, 1)] = 'Ziua Muncii'; h[ymd(y, 6, 1)] = 'Ziua Copilului';
+    h[addDays(e, 49)] = 'Rusaliile'; h[addDays(e, 50)] = 'A doua zi de Rusalii';
+    h[ymd(y, 8, 15)] = 'Adormirea Maicii Domnului'; h[ymd(y, 11, 30)] = 'Sf. Andrei';
+    h[ymd(y, 12, 1)] = 'Ziua Națională a României';
+    h[ymd(y, 12, 25)] = 'Crăciunul'; h[ymd(y, 12, 26)] = 'A doua zi de Crăciun';
+    return (holCache[y] = h);
+  }
+  const holidayName = s => holidays(+s.slice(0, 4))[s] || null;
+  const isWeekend = s => dow(s) >= 5;
+  const isOff = s => isWeekend(s) || !!holidayName(s);       // sâmbătă, duminică sau sărbătoare legală
+  const isWorkday = s => !isOff(s);
+
+  // ---- Tură ----
+  function phase(tura, date) {
+    const p = (((diffDays(date, ANCHOR) + TURA_OFFSET[tura]) % 4) + 4) % 4;
+    return p === 0 ? 'Z' : p === 1 ? 'N' : null;
+  }
+  function turaAt(history, date) {
+    let t = null;
+    for (const h of history || []) if (h.from <= date) t = h.tura; else break;
+    return t;
+  }
+  const currentTura = history => (history && history.length ? history[history.length - 1].tura : null);
+
+  const lastDayOfMonth = s => +s.slice(8, 10) === daysInMonth(+s.slice(0, 4), +s.slice(5, 7));
+  const defaultHours = (code, date) => (code === 'N' && date && lastDayOfMonth(date) ? NIGHT_EDGE_HOURS : DEFAULT_HOURS);
+  // ---- Zi ----
+  // user = { history:[{from,tura}], entries:{ 'YYYY-MM-DD': {t,h?} }, startMonth, opening }
+  const liveEntry = (user, date) => { const e = (user.entries || {})[date]; return e && !e.x ? e : null; };
+  function baseInfo(user, date) {
+    const e = liveEntry(user, date);
+    const tura = turaAt(user.history, date);
+    const auto = tura ? phase(tura, date) : null;
+    let code = null, hours = 0, manual = false;
+    if (e) { manual = true; code = e.t === 'L' ? null : e.t; }
+    else if (auto) code = auto;
+    if (code === 'Z' || code === 'N') hours = e && typeof e.h === 'number' ? e.h : defaultHours(code, date);
+    else if (e && e.t === 'L' && typeof e.h === 'number') hours = e.h;      // ore adăugate într-o zi liberă
+    const cur = currentTura(user.history);
+    const prev = (code === 'Z' || code === 'N') && tura && cur && tura !== cur; // provine din tura anterioară
+    return { date, day: +date.slice(8, 10), dow: dow(date), holiday: holidayName(date), off: isOff(date),
+             code, hours, manual, auto, tura, prev, explicitOff: !!e && e.t === 'L' };
+  }
+
+  // Diferența (12 − ore trecute) unei nopți de la sfârșitul lunii se adaugă automat pe 1 a lunii următoare.
+  function dayInfo(user, date) {
+    const di = baseInfo(user, date); di.extra = 0;
+    if (di.day === 1) { const p = baseInfo(user, addDays(date, -1)); if (p.code === 'N') di.extra = Math.max(0, DEFAULT_HOURS - p.hours); }
+    return di;
+  }
+
+  // ---- Lună ----
+  function monthDates(mk) {
+    const y = +mk.slice(0, 4), m = +mk.slice(5, 7), n = daysInMonth(y, m), out = [];
+    for (let d = 1; d <= n; d++) out.push(ymd(y, m, d));
+    return out;
+  }
+  function monthCalc(user, mk, reportate) {
+    const dates = monthDates(mk);
+    let workdays = 0, leaveWork = 0, shiftHours = 0, r = 0, sdsl = 0;
+    for (const s of dates) {
+      const off = isOff(s);
+      if (!off) workdays++;
+      const di = dayInfo(user, s);
+      if (di.extra) { shiftHours += di.extra; if (off) sdsl += di.extra; }
+      if (di.hours > 0) { shiftHours += di.hours; if (off) sdsl += di.hours; }
+      if (di.code === 'R') r++;
+      else if (LEAVE_CODES.includes(di.code) && !off) leaveWork++;
+    }
+    const norm = (workdays - leaveWork) * 8;
+    const done = shiftHours + r * 12;
+    const sup = done - norm;
+    const rem = reportate - r * 12;
+    const carry = sup > 0 ? sup + rem : rem;
+    return { month: mk, workdays, leaveWork, normBase: workdays * 8, norm, done, sup, reportate, recuperare: r * 12,
+             rem, carry, sdsl, sdslLimit: workdays * 8 * 0.4 };
+  }
+  // Reportarea automată: "ore de reportat" dintr-o lună devin "ore reportate" în luna următoare.
+  function monthCalcChained(user, mk) {
+    const start = user.startMonth;
+    if (!start || mk < start) return monthCalc(user, mk, 0);
+    let rep = +user.opening || 0, res = null;
+    for (let m = start; m <= mk; m = addMonths(m, 1)) { res = monthCalc(user, m, rep); rep = res.carry; }
+    return res;
+  }
+  // Evidența separată a concediilor: pe lună, pe an și de la începutul evidenței.
+  function tallies(user, mk) {
+    const y = mk.slice(0, 4), start = user.startMonth || '0000-00';
+    const mk0 = mk;
+    const z = () => Object.fromEntries(TALLY_CODES.map(c => [c, 0]));
+    const out = { month: z(), year: z(), total: z() };
+    for (const [date, e] of Object.entries(user.entries || {})) {
+      if (e.x || !TALLY_CODES.includes(e.t)) continue;
+      const m = monthOf(date);
+      if (m < start || m > mk0) continue;
+      out.total[e.t]++;
+      if (m.slice(0, 4) === y) out.year[e.t]++;
+      if (m === mk0) out.month[e.t]++;
+    }
+    return out;
+  }
+
+  // Perioadă: zilele afectate. Doar concediul parental (CPT) sare peste sâmbătă, duminică și sărbători legale.
+  function rangeDates(from, to, code) {
+    const skip = code === 'CPT';
+    const out = [];
+    if (!isDate(from) || !isDate(to) || to < from) return out;
+    for (let s = from, i = 0; s <= to && i < 400; s = addDays(s, 1), i++) if (!(skip && isOff(s))) out.push(s);
+    return out;
+  }
+  function validEntry(e) {
+    if (!e || typeof e !== 'object') return false;
+    if (e.u !== undefined && !(typeof e.u === 'number' && isFinite(e.u))) return false;
+    if (e.x === true) return e.t === undefined && e.h === undefined;      // zi ștearsă (piatră de mormânt), păstrată pentru sincronizare
+    if (!ALL_CODES.includes(e.t)) return false;
+    if (e.h !== undefined && !(typeof e.h === 'number' && isFinite(e.h) && e.h >= 0 && e.h <= SHIFT_HOURS_MAX)) return false;
+    if (e.h !== undefined && e.t !== 'Z' && e.t !== 'N' && e.t !== 'L') return false;
+    return true;
+  }
+
+  // Îmbinarea a două copii ale datelor (telefon ↔ server ↔ alt dispozitiv): pe fiecare zi câștigă cea mai recentă modificare;
+  // setările (tura, luna de start, ore reportate) vin din copia cu cel mai recent metaTs. Rezultatul e același indiferent de ordine.
+  const META = ['name', 'email', 'startMonth', 'opening', 'history', 'metaTs'];
+  function mergeDocs(a, b) {
+    const pickMeta = (a.metaTs || 0) !== (b.metaTs || 0) ? ((b.metaTs || 0) > (a.metaTs || 0) ? b : a)
+      : (JSON.stringify(META.map(k => a[k])) <= JSON.stringify(META.map(k => b[k])) ? a : b);
+    const out = {}; for (const k of META) if (pickMeta[k] !== undefined) out[k] = pickMeta[k];
+    out.entries = {};
+    for (const k of new Set([...Object.keys(a.entries || {}), ...Object.keys(b.entries || {})])) {
+      const x = (a.entries || {})[k], y = (b.entries || {})[k];
+      out.entries[k] = !x ? y : !y ? x : (y.u || 0) !== (x.u || 0) ? ((y.u || 0) > (x.u || 0) ? y : x) : (JSON.stringify(x) <= JSON.stringify(y) ? x : y);
+    }
+    return out;
+  }
+  function validDoc(d) {
+    return !!d && typeof d === 'object' && typeof d.name === 'string' && isMonth(d.startMonth) && typeof d.opening === 'number' && isFinite(d.opening) &&
+      Array.isArray(d.history) && d.history.length > 0 && d.history.every(h => h && isDate(h.from) && [1, 2, 3, 4].includes(h.tura)) &&
+      !!d.entries && typeof d.entries === 'object' && Object.keys(d.entries).length <= 8000 && Object.entries(d.entries).every(([k, e]) => isDate(k) && validEntry(e));
+  }
+
+  return { mergeDocs, validDoc, liveEntry, YEARLY_RESET, MONTHS, DAYS_LONG, DAYS_SHORT, TYPES, BY_CODE, LEAVE_CODES, ALL_CODES, TALLY_CODES, DEFAULT_HOURS, NIGHT_EDGE_HOURS, defaultHours, SHIFT_HOURS_MAX,
+           pad, ymd, parse, addDays, diffDays, dow, daysInMonth, isDate, isMonth, monthOf, addMonths, monthsBetween,
+           easter, holidays, holidayName, isOff, isWorkday, phase, turaAt, currentTura, dayInfo, monthDates,
+           monthCalc, monthCalcChained, tallies, rangeDates, validEntry };
+});
+
+</script>
+<script>
+/* Aplicația Pontaj — interfață. Calculele vin exclusiv din calc.js și nu pot fi modificate de utilizator;
+   se pot modifica doar zilele din calendar (și tura, de la o dată aleasă). */
+(() => {
+  'use strict';
+  const C = window.Calc;
+  const $ = (s, el = document) => el.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const store = {
+    get: k => { try { return localStorage.getItem(k); } catch { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
+    del: k => { try { localStorage.removeItem(k); } catch {} },
+  };
+  const nf = new Intl.NumberFormat('ro-RO', { maximumFractionDigits: 1 });
+  const fmt = n => nf.format(Math.round(n * 10) / 10);
+  const fmtDate = s => s.slice(8, 10) + '.' + s.slice(5, 7) + '.' + s.slice(0, 4);
+  const monthTitle = mk => C.MONTHS[+mk.slice(5, 7) - 1] + ' ' + mk.slice(0, 4);
+  const todayStr = () => { const d = new Date(); return C.ymd(d.getFullYear(), d.getMonth() + 1, d.getDate()); };
+  const ICON = {
+    prev: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>', next: '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
+    menu: '<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/></svg>',
+  };
+
+  const S = { user: null, month: null, view: store.get('pontaj.view') === 'c' ? 'c' : 'v', offline: false };
+  let sheetEl = null, ed = null;
+
+  // ---------- date locale: aplicația funcționează complet pe telefon, fără internet ----------
+  const DB_KEY = 'pontaj.data';
+  const Local = {
+    load() { try { return JSON.parse(localStorage.getItem(DB_KEY)); } catch { return null; } },
+    save(d) {
+      try { localStorage.setItem(DB_KEY, JSON.stringify(d)); }
+      catch { throw { message: 'Nu s-au putut salva datele pe telefon (spațiu plin sau mod privat).' }; }
+    },
+  };
+  const enc = new TextEncoder(), hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+  async function hashPw(pw, salt = hex(crypto.getRandomValues(new Uint8Array(16)))) {
+    if (window.crypto && crypto.subtle) {
+      const key = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']);
+      const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc.encode(salt), iterations: 150000, hash: 'SHA-256' }, key, 256);
+      return { salt, hash: hex(bits) };
+    }
+    let h = 2166136261; for (const ch of salt + pw) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }   // rezervă, dacă browserul nu are crypto.subtle
+    return { salt, hash: 'f' + h.toString(16) };
+  }
+  const checkPw = async (pw, rec) => (await hashPw(pw, rec.salt)).hash === rec.hash;
+
+  // Modificările din calendar se salvează pe dispozitiv; nu se trimit nicăieri.
+  async function api(path, method, body) {
+    const d = Local.load(); if (!d) throw { message: 'Nu există date salvate.' };
+    const u = d.user;
+    if (path === '/days') {
+      const set = body.set || {}, del = body.del || [];
+      for (const [k, e] of Object.entries(set)) if (!C.isDate(k) || !C.validEntry(e)) throw { message: 'Date invalide.' };
+      for (const k of del) if (!C.isDate(k)) throw { message: 'Dată invalidă.' };
+      for (const [k, e] of Object.entries(set)) u.entries[k] = e.h === undefined ? { t: e.t } : { t: e.t, h: e.h };
+      for (const k of del) delete u.entries[k];
+      Local.save(d); return { entries: u.entries };
+    }
+    if (path === '/tura') {
+      const tura = +body.tura; if (![1, 2, 3, 4].includes(tura) || !C.isDate(body.from)) throw { message: 'Date invalide.' };
+      const keep = u.history.filter(h => h.from < body.from);
+      if (!keep.length) keep.push({ from: u.history[0].from, tura });
+      else if (keep[keep.length - 1].tura !== tura) keep.push({ from: body.from, tura });
+      u.history = keep; Local.save(d); return { history: u.history };
+    }
+    throw { message: 'Negăsit.' };
+  }
+  function toast(msg, bad) {
+    const t = $('#toast'); t.textContent = msg; t.className = 'on' + (bad ? ' bad' : '');
+    clearTimeout(toast.t); toast.t = setTimeout(() => (t.className = ''), 2400);
+  }
+  function setUser(u) { S.user = u; const d = Local.load(); if (d) { d.user = u; Local.save(d); } }
+
+  // Statistică de utilizare (Google Analytics): doar numele evenimentului, fără email, nume sau date de pontaj.
+  function trackLogged() { try { if (typeof window.gtag === 'function') window.gtag('event', 'utilizator_logat'); } catch {} }
+
+  // ---------- pornire ----------
+  async function boot() {
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('./sw.js').catch(() => {});
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});   // să nu fie șterse datele de browser
+    const d = Local.load();
+    if (d && d.user && store.get('pontaj.session') === '1') { S.user = d.user; initMonth(); renderMain(); trackLogged(); return; }
+    renderAuth();
+  }
+  function initMonth() {
+    const t = todayStr().slice(0, 7), st = S.user.startMonth;
+    S.month = t < st ? st : t;
+  }
+
+  // ---------- cont (se creează o singură dată, pe acest dispozitiv) ----------
+  function renderAuth(err = '') {
+    closeSheet();
+    const reg = !Local.load();
+    const now = todayStr().slice(0, 7), def = now < '2027-01' ? '2027-01' : now;
+    const years = []; for (let y = +now.slice(0, 4); y <= +now.slice(0, 4) + 3; y++) years.push(y);
+    $('#app').innerHTML = `
+    <div class="auth">
+      <div class="brand"><img src="data:image/png;base64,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" alt=""><div><h1>Pontaj</h1><p>Ture 12/24 și 12/48</p></div></div>
+      <form id="authform" novalidate>
+        ${reg ? `<div><label class="lab" for="f-name">Nume și prenume</label><input class="inp" id="f-name" autocomplete="name" required></div>` : ''}
+        <div><label class="lab" for="f-email">Adresa de email</label><input class="inp" id="f-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" required></div>
+        <div><label class="lab" for="f-pass">Parola${reg ? ' (minim 8 caractere)' : ''}</label><input class="inp" id="f-pass" type="password" autocomplete="${reg ? 'new-password' : 'current-password'}" required></div>
+        ${reg ? `
+        <div><span class="lab">Tura ta</span><div class="turas" id="f-tura">${[1, 2, 3, 4].map(t => `<button type="button" data-t="${t}" aria-pressed="${t === 1}">${t}</button>`).join('')}</div></div>
+        <div class="two"><div><label class="lab" for="f-mm">Prima lună de evidență</label>
+          <select class="inp" id="f-mm">${C.MONTHS.map((m, i) => `<option value="${i + 1}" ${+def.slice(5) === i + 1 ? 'selected' : ''}>${m}</option>`).join('')}</select></div>
+        <div><label class="lab" for="f-yy">An</label><select class="inp" id="f-yy">${years.map(y => `<option ${y === +def.slice(0, 4) ? 'selected' : ''}>${y}</option>`).join('')}</select></div></div>
+        <div><label class="lab" for="f-open">Ore reportate la început (opțional)</label><input class="inp" id="f-open" type="number" inputmode="decimal" step="0.5" value="0"></div>` : ''}
+        <div class="err" id="auth-err" role="alert">${esc(err)}</div>
+        <button class="btn pri" type="submit" id="auth-go">${reg ? 'Creează contul' : 'Intră în cont'}</button>
+        <p class="note">${reg ? 'Creezi contul o singură dată. Datele de pontaj rămân doar pe acest dispozitiv. Aplicația funcționează fără internet; când are conexiune, trimite doar statistici de utilizare (Google Analytics), fără datele tale.' : 'Datele sunt salvate pe acest dispozitiv.'}</p>
+        ${reg ? '<button type="button" class="btn" id="restore-first" style="flex:none;font-size:14px">Am o copie de rezervă — o restaurez</button>' : '<button type="button" class="btn" id="forgot" style="flex:none;font-size:13px">Am uitat parola</button>'}
+      </form>
+    </div>`;
+    const sel = { tura: 1 };
+    if (!reg) $('#forgot').onclick = () => {
+      if (confirm('Ștergi TOATE datele de pe acest dispozitiv și începi de la zero? Fără o copie de rezervă, ele nu mai pot fi recuperate.')) { store.del(DB_KEY); store.del('pontaj.session'); renderAuth(); }
+    };
+    if (reg) $('#restore-first').onclick = () => restore(true);
+    if (reg) $('#f-tura').onclick = e => {
+      const b = e.target.closest('[data-t]'); if (!b) return; sel.tura = +b.dataset.t;
+      document.querySelectorAll('#f-tura button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    };
+    $('#authform').onsubmit = async e => {
+      e.preventDefault();
+      const v = id => ($('#' + id) ? $('#' + id).value : '');
+      const email = v('f-email').trim().toLowerCase(), password = v('f-pass'), errEl = $('#auth-err'), btn = $('#auth-go');
+      if (!email || !password) { errEl.textContent = 'Completează emailul și parola.'; return; }
+      btn.disabled = true; errEl.textContent = '';
+      try {
+        if (reg) {
+          if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw { message: 'Adresă de email invalidă.' };
+          if (password.length < 8) throw { message: 'Parola trebuie să aibă minim 8 caractere.' };
+          const name = v('f-name').trim(); if (!name) throw { message: 'Completează numele și prenumele.' };
+          const startMonth = v('f-yy') + '-' + C.pad(+v('f-mm'));
+          Local.save({ pass: await hashPw(password), user: { email, name, startMonth, opening: +v('f-open') || 0,
+            history: [{ from: startMonth + '-01', tura: sel.tura }], entries: {} } });
+        } else {
+          const d = Local.load();
+          if (!d || d.user.email !== email || !(await checkPw(password, d.pass))) throw { message: 'Email sau parolă incorecte.' };
+        }
+        store.set('pontaj.session', '1'); S.user = Local.load().user; initMonth(); renderMain(); trackLogged();
+      } catch (er) { errEl.textContent = er.message; btn.disabled = false; }
+    };
+  }
+
+  // ---------- ecran principal ----------
+  function renderMain() {
+    if (!S.user) return;
+    const y = scrollY, u = S.user, mk = S.month;
+    const cur = C.currentTura(u.history), td = todayStr();
+    const dates = C.monthDates(mk), startDow = C.dow(dates[0]), weeks = Math.ceil((startDow + dates.length) / 7);
+    const info = Object.fromEntries(dates.map(d => [d, C.dayInfo(u, d)]));
+    const mc = C.monthCalcChained(u, mk), tl = C.tallies(u, mk);
+    const used = new Set(Object.values(info).map(i => i.code).filter(Boolean));
+    const hasPrev = Object.values(info).some(i => i.prev);
+    const nManual = dates.filter(d => C.liveEntry(u, d)).length;
+
+    // celule
+    let cells = '';
+    const vertical = S.view === 'v';
+    if (vertical) for (let r = 0; r < 7; r++) cells += `<div class="dl ${r > 4 ? 'we' : ''}" style="grid-row:${r + 1};grid-column:1">${C.DAYS_SHORT[r]}</div>`;
+    else for (let r = 0; r < 7; r++) cells += `<div class="dl ${r > 4 ? 'we' : ''}">${C.DAYS_SHORT[r]}</div>`;
+    for (let w = 0; w < weeks; w++) for (let r = 0; r < 7; r++) {
+      const idx = w * 7 + r - startDow, pos = vertical ? `style="grid-row:${r + 1};grid-column:${w + 2}"` : '';
+      if (idx < 0 || idx >= dates.length) { cells += `<div class="cell void" ${pos}></div>`; continue; }
+      const i = info[dates[idx]], cls = ['cell'];
+      if (i.off) cls.push('off'); if (i.holiday) cls.push('hol'); if (i.date === td) cls.push('today');
+      if (i.code) cls.push('has', 't-' + i.code); if (i.prev) cls.push('prev'); if (i.manual) cls.push('manual');
+      const shift = i.code === 'Z' || i.code === 'N';
+      if (i.extra && !i.code) cls.push('has', 't-N', 'spill');
+      const freeH = !i.code && i.hours > 0;
+      if (freeH && !i.extra) cls.push('has', 't-LH');
+      const hrsTxt = (i.hours > 0 ? fmt(i.hours) : '') + (i.extra ? (i.hours > 0 ? ' ' : '') + '+' + fmt(i.extra) : '');
+      const label = [C.DAYS_LONG[i.dow] + ' ' + i.day + ' ' + C.MONTHS[+mk.slice(5) - 1], i.holiday, i.code ? C.BY_CODE[i.code].label : 'liber',
+        i.hours > 0 ? fmt(i.hours) + ' ore' + (freeH ? ' în zi liberă' : '') : '', i.extra ? '+' + fmt(i.extra) + ' ore din noaptea precedentă' : '', i.prev ? 'din tura ' + i.tura : ''].filter(Boolean).join(', ');
+      cells += `<button class="${cls.join(' ')}" ${pos} data-date="${i.date}" aria-label="${esc(label)}">
+        <span class="dn">${i.day}</span>${i.prev ? `<span class="tag">T${i.tura}</span>` : ''}
+        <span class="cd">${i.code ? i.code : (i.extra ? 'N↳' : (freeH ? 'L' : ''))}</span><span class="ch">${hrsTxt}</span></button>`;
+    }
+    const sw = c => `<span><i class="sw t-${c}">${c}</i>${C.BY_CODE[c].label.replace(/ \(.*\)/, '')}</span>`;
+    const legend = ['Z', 'N', ...C.TYPES.filter(t => t.kind !== 'shift').map(t => t.code).filter(c => used.has(c))].map(sw).join('') +
+      (hasPrev ? '<span><i class="sw prev">T</i>Din tura anterioară</span>' : '') + '<span><i class="sw" style="background:var(--off)"></i>Sâm./Dum./sărbătoare</span>';
+
+    const supCls = mc.sup > 0 ? 'pos' : mc.sup < 0 ? 'neg' : '';
+    const sdslBad = mc.sdsl > mc.sdslLimit + 1e-9;
+    const tallyRows = C.TALLY_CODES.filter(c => ['CO', 'COS', 'CM'].includes(c) || tl.total[c] > 0 || tl.year[c] > 0).map(c =>
+      `<tr><td><i class="sw t-${c}">${c}</i>${esc(C.BY_CODE[c].label)}</td><td class="${tl.month[c] ? '' : 'z'}">${tl.month[c]}</td><td class="${tl.year[c] ? '' : 'z'}">${tl.year[c]}</td><td>${C.YEARLY_RESET.includes(c) ? '<span class="z">—</span>' : '<b>' + tl.total[c] + '</b>'}</td></tr>`).join('');
+
+    $('#app').innerHTML = `
+    <div class="page">
+      <header class="top">
+        <button class="ib" id="prev" aria-label="Luna anterioară" ${mk <= u.startMonth ? 'disabled' : ''}>${ICON.prev}</button>
+        <h1>${monthTitle(mk)}<small>${esc(u.name)}</small></h1>
+        <button class="ib" id="next" aria-label="Luna următoare" ${mk >= C.addMonths(u.startMonth, 60) ? 'disabled' : ''}>${ICON.next}</button>
+        <button class="ib" id="menu" aria-label="Meniu">${ICON.menu}</button>
+      </header>
+      <div class="subbar">
+        <button class="chip" id="tura">Tura <b>${cur}</b> · schimbă</button>
+        <div class="seg" role="group" aria-label="Aspect calendar">
+          <button data-view="v" aria-pressed="${vertical}">Vertical</button><button data-view="c" aria-pressed="${!vertical}">Clasic</button>
+        </div>
+      </div>
+      <div class="cal ${vertical ? 'v' : 'c'}" id="cal" style="--w:${weeks}">${cells}</div>
+      <div class="legend">${legend}</div>
+      <button class="btn rst" id="reset-month" ${nManual && !S.offline ? '' : 'disabled'}>↺ Revenire la programul inițial · ${monthTitle(mk)}${nManual ? ' (' + nManual + ' ' + (nManual === 1 ? 'zi modificată' : 'zile modificate') + ')' : ''}</button>
+
+      <h2>Rezumat lună</h2>
+      <div class="stats">
+        <div class="stat"><div class="l">Normă lunară</div><div class="v">${fmt(mc.norm)}<small>h</small></div>
+          <div class="s">${mc.workdays} zile lucrătoare${mc.leaveWork ? ' − ' + mc.leaveWork + ' zile concediu/absență' : ''}</div></div>
+        <div class="stat"><div class="l">Ore efectuate</div><div class="v">${fmt(mc.done)}<small>h</small></div>
+          <div class="s">${mc.recuperare ? 'inclusiv ' + fmt(mc.recuperare) + ' h recuperare' : 'tură + recuperări'}</div></div>
+        <div class="stat"><div class="l">Ore suplimentare</div><div class="v ${supCls}">${mc.sup > 0 ? '+' : ''}${fmt(mc.sup)}<small>h</small></div>
+          <div class="s">${mc.sup < 0 ? 'sub normă' : 'efectuate − normă'}</div></div>
+        <div class="stat"><div class="l">Reportate din luna anterioară</div><div class="v">${fmt(mc.reportate)}<small>h</small></div>
+          <div class="s">${mc.recuperare ? 'rămase după recuperare: ' + fmt(mc.rem) + ' h' : 'preluate automat'}</div></div>
+        <div class="stat hi wide"><div class="l">Ore de reportat în luna următoare</div><div class="v">${fmt(mc.carry)}<small>h</small></div>
+          <div class="s">Se adaugă automat la ${monthTitle(C.addMonths(mk, 1))}</div></div>
+        <div class="stat wide"><div class="l">Ore SDSL (sâmbătă, duminică, sărbători)</div><div class="v ${sdslBad ? 'warnc' : ''}">${fmt(mc.sdsl)}<small>h din max. ${fmt(mc.sdslLimit)} h (40% din normă)</small></div>
+          ${sdslBad ? '<div class="s warnc">Limita de 40% este depășită.</div>' : ''}</div>
+      </div>
+      <p class="foot">Zilele viitoare din program sunt incluse în calcul ca planificate.</p>
+
+      <h2>Evidență concedii și absențe (zile)</h2>
+      <table class="tally"><thead><tr><th>Tip</th><th>Luna</th><th>${mk.slice(0, 4)}</th><th>Total</th></tr></thead><tbody>${tallyRows}</tbody></table>
+      <p class="foot">„${mk.slice(0, 4)}” = cumulat de la 1 ianuarie; <b>CO și COS încep de la zero în fiecare an</b>. „Total” = cumulat de la începutul evidenței (${monthTitle(u.startMonth)}), pentru celelalte tipuri.</p>
+    </div>`;
+    scrollTo(0, y);
+    const cal = $('#cal'); let sx = 0, sy = 0;
+    cal.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    cal.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 70 && Math.abs(dy) < 40) go(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  }
+  function go(n) {
+    const m = C.addMonths(S.month, n);
+    if (m < S.user.startMonth || m > C.addMonths(S.user.startMonth, 60)) return;
+    S.month = m; renderMain(); scrollTo(0, 0);
+  }
+
+  document.addEventListener('click', e => {
+    if (!S.user || !$('.page')) return;
+    const t = e.target;
+    if (t.closest('#prev')) return go(-1);
+    if (t.closest('#next')) return go(1);
+    if (t.closest('#menu')) return openMenu();
+    if (t.closest('#tura')) return openTura();
+    if (t.closest('#reset-month')) return resetMonth();
+    const v = t.closest('[data-view]');
+    if (v) { S.view = v.dataset.view; store.set('pontaj.view', S.view); return renderMain(); }
+    const c = t.closest('.cell[data-date]');
+    if (c) return openDay(c.dataset.date);
+  });
+
+  // ---------- foi (sheet) ----------
+  function openSheet(html, onClick, onInput) {
+    closeSheet(true);
+    const root = $('#sheet-root');
+    root.innerHTML = `<div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div>`;
+    sheetEl = $('.sheet', root);
+    requestAnimationFrame(() => { $('.scrim', root).classList.add('on'); sheetEl.classList.add('on'); });
+    $('.scrim', root).onclick = () => closeSheet();
+    sheetEl.onclick = e => onClick && onClick(e);
+    sheetEl.oninput = e => onInput && onInput(e);
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSheet(keep) {
+    const root = $('#sheet-root'); if (!root.firstChild) return;
+    root.innerHTML = ''; sheetEl = null;
+    if (!keep) { ed = null; document.body.style.overflow = ''; }
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+  // ---------- editare zi / perioadă ----------
+  function openDay(date) {
+    const di = C.dayInfo(S.user, date);
+    ed = { date, di, type: di.code || 'L', hours: di.code === 'Z' || di.code === 'N' || !di.code ? di.hours : C.defaultHours('Z', date), to: date };
+    openSheet('', dayClick, dayInput); drawDay();
+  }
+  function drawDay() {
+    const { date, di, type } = ed, shift = type === 'Z' || type === 'N', hasHours = shift || type === 'L', leaveLike = !shift && type !== 'L';
+    const dates = leaveLike ? C.rangeDates(date, ed.to, type) : [date];
+    const total = leaveLike ? C.diffDays(ed.to, date) + 1 : 1, skipped = leaveLike ? total - dates.length : 0;
+    const blocked = leaveLike && dates.length === 0;
+    const canSave = !blocked && !S.offline;
+    sheetEl.innerHTML = `<div class="grab"></div>
+      <h3>${C.DAYS_LONG[di.dow]}, ${di.day} ${C.MONTHS[+date.slice(5, 7) - 1]} ${date.slice(0, 4)}</h3>
+      <div class="sub">${di.holiday ? `<span class="badge hol">${esc(di.holiday)}</span> ` : ''}${di.prev ? `<span class="badge">Din tura ${di.tura}</span> ` : ''}${di.tura && !di.prev ? 'Tura ' + di.tura : ''}${di.manual ? ' · modificat manual' : ''}</div>
+      <div class="types" role="group" aria-label="Tip zi">
+        ${[['Z'], ['N'], ['L']].map(([c]) => tyBtn(c)).join('')}
+        ${C.TYPES.filter(t => t.kind !== 'shift').map(t => tyBtn(t.code)).join('')}
+      </div>
+      ${hasHours ? `<div class="field"><label for="hrs">${shift ? 'Număr de ore' : 'Ore lucrate în zi liberă'}</label>
+        <div class="step"><button type="button" data-step="-1" aria-label="Scade o oră">−</button><input id="hrs" type="number" inputmode="decimal" min="0" max="24" step="0.5" value="${ed.hours}"><span class="u">ore</span><button type="button" data-step="1" aria-label="Crește o oră">+</button></div>
+        <p class="note">${type === 'L' ? 'Adaugă orele lucrate într-o zi liberă (0 = fără ore). Se adună la orele efectuate; în weekend sau sărbători intră și la SDSL.' : type === 'N' && C.defaultHours('N', date) !== C.DEFAULT_HOURS ? `Noapte la sfârșit de lună: se calculează inițial cu ${C.NIGHT_EDGE_HOURS} h (20:00–24:00); diferența de ${fmt(Math.max(0, C.DEFAULT_HOURS - ed.hours))} h trece automat pe 1 ${C.MONTHS[(+date.slice(5, 7)) % 12]}. Poți modifica orele.` : `Completat automat cu ${C.defaultHours(type, date)} ore (${type === 'Z' ? '08–20' : '20–08'}); îl poți modifica.`}</p></div>` : ''}
+      ${di.extra ? `<p class="note">Include +${fmt(di.extra)} h din tura de noapte de la sfârșitul lunii precedente (adăugate automat).</p>` : ''}
+      ${leaveLike ? `<div class="field"><label for="to">Până la data (perioadă, opțional)</label><input class="inp" id="to" type="date" value="${ed.to}" min="${date}">
+        <p class="note ${blocked ? 'err' : ''}">${blocked ? 'Ziua aleasă este sâmbătă, duminică sau sărbătoare legală — concediul paternal nu se adaugă în aceste zile.' :
+          `Se completează ${dates.length} ${dates.length === 1 ? 'zi' : 'zile'}${skipped ? ` (${skipped} sărite: sâmbete, duminici, sărbători legale — regulă pentru concediul paternal)` : ''}.`}</p></div>` : ''}
+      ${type === 'L' && di.auto && !(ed.hours > 0) ? '<p class="note">Ziua devine liberă (se elimină tura planificată).</p>' : ''}
+      <div class="row">
+        ${di.manual ? '<button class="btn dng" data-act="reset">Resetează</button>' : ''}
+        <button class="btn" data-act="close">Anulează</button>
+        <button class="btn pri" data-act="save" ${canSave ? '' : 'disabled'}>Salvează</button>
+      </div>`;
+  }
+  function tyBtn(code) {
+    const lab = code === 'L' ? 'Liber (poți adăuga ore)' : C.BY_CODE[code].label;
+    return `<button class="ty ${code === 'L' ? '' : 't-' + code}" data-type="${code}" aria-pressed="${ed.type === code}"><b>${code === 'L' ? '—' : code}</b>${esc(lab)}</button>`;
+  }
+  function dayInput(e) {
+    if (!ed) return;
+    if (e.target.id === 'hrs') { const v = parseFloat(e.target.value.replace(',', '.')); ed.hours = isFinite(v) ? Math.min(24, Math.max(0, v)) : ed.hours; }
+    if (e.target.id === 'to') { ed.to = e.target.value && e.target.value >= ed.date ? e.target.value : ed.date; drawDayKeepFocus('to'); }
+  }
+  function drawDayKeepFocus(id) { drawDay(); const el = $('#' + id); if (el) el.focus(); }
+  async function dayClick(e) {
+    if (!ed) return;
+    const ty = e.target.closest('[data-type]'), st = e.target.closest('[data-step]'), act = e.target.closest('[data-act]');
+    if (ty) { const was = ed.type; ed.type = ty.dataset.type; if (ed.type === 'Z' || ed.type === 'N') { if (was !== ed.type || was === 'L') ed.hours = C.defaultHours(ed.type, ed.date); }
+      else if (ed.type === 'L') ed.hours = di.explicitOff || !di.code ? di.hours : 0; ed.to = ed.date; return drawDay(); }
+    if (st) { ed.hours = Math.min(24, Math.max(0, (+ed.hours || 0) + +st.dataset.step)); return drawDay(); }
+    if (!act) return;
+    if (act.dataset.act === 'close') return closeSheet();
+    const { date, di, type } = ed, set = {}, del = [];
+    if (act.dataset.act === 'reset') del.push(date);
+    else if (type === 'Z' || type === 'N') {
+      if (type === di.auto && ed.hours === C.defaultHours(type, date)) del.push(date); else set[date] = { t: type, h: ed.hours };
+    } else if (type === 'L') { if (ed.hours > 0) set[date] = { t: 'L', h: ed.hours }; else if (di.auto) set[date] = { t: 'L' }; else del.push(date); }
+    else for (const d of C.rangeDates(date, ed.to, type)) set[d] = { t: type };
+    act.disabled = true;
+    try {
+      const r = await api('/days', 'POST', { set, del });
+      S.user.entries = r.entries; setUser(S.user); closeSheet(); renderMain(); toast('Salvat');
+    } catch (er) { act.disabled = false; toast(er.message, true); }
+  }
+
+  // ---------- revenire la programul inițial (doar luna afișată) ----------
+  async function resetMonth() {
+    const mk = S.month, del = C.monthDates(mk).filter(d => (S.user.entries || {})[d]);
+    if (!del.length) return;
+    if (!confirm('Revii la programul inițial pentru ' + monthTitle(mk) + '? Se șterg cele ' + del.length + ' modificări manuale din această lună (ore, concedii, zile libere). Celelalte luni nu se schimbă.')) return;
+    try {
+      const r = await api('/days', 'POST', { set: {}, del });
+      S.user.entries = r.entries; setUser(S.user); renderMain(); toast('Luna a revenit la programul inițial');
+    } catch (er) { toast(er.message, true); }
+  }
+
+  // ---------- schimbare tură ----------
+  function openTura() {
+    const u = S.user, first = u.history[0].from, td = todayStr();
+    ed = { tura: C.currentTura(u.history), from: td < first ? first : td };
+    openSheet('', turaClick, e => { if (e.target.id === 'tfrom') { ed.from = e.target.value || ed.from; } });
+    drawTura();
+  }
+  function drawTura() {
+    const u = S.user, h = u.history;
+    sheetEl.innerHTML = `<div class="grab"></div><h3>Schimbă tura</h3>
+      <div class="sub">Alege noua tură și data de la care este valabilă. Zilele dinainte rămân din tura anterioară și apar cu altă culoare în calendar.</div>
+      <div class="turas" role="group" aria-label="Tura">${[1, 2, 3, 4].map(t => `<button data-t="${t}" aria-pressed="${ed.tura === t}">${t}</button>`).join('')}</div>
+      <div class="field"><label for="tfrom">Valabilă de la</label><input class="inp" id="tfrom" type="date" value="${ed.from}" min="${h[0].from}"></div>
+      <p class="note">Programul se completează automat cu ${C.DEFAULT_HOURS} ore pe tură (zi / noapte); orele pot fi modificate zi cu zi.</p>
+      <div class="field"><span class="lab">Istoric</span><ul class="hist">${h.map(x => `<li>Tura ${x.tura} — din ${fmtDate(x.from)}</li>`).join('')}</ul></div>
+      <div class="row"><button class="btn" data-act="close">Anulează</button><button class="btn pri" data-act="save" ${S.offline ? 'disabled' : ''}>Salvează</button></div>`;
+  }
+  async function turaClick(e) {
+    if (!ed) return;
+    const t = e.target.closest('[data-t]'), act = e.target.closest('[data-act]');
+    if (t) { ed.tura = +t.dataset.t; return drawTura(); }
+    if (!act) return;
+    if (act.dataset.act === 'close') return closeSheet();
+    if (!C.isDate(ed.from)) return toast('Alege o dată validă.', true);
+    act.disabled = true;
+    try {
+      const r = await api('/tura', 'POST', { tura: ed.tura, from: ed.from });
+      S.user.history = r.history; setUser(S.user); closeSheet(); renderMain(); toast('Tura a fost schimbată');
+    } catch (er) { act.disabled = false; toast(er.message, true); }
+  }
+
+  // ---------- copie de rezervă: alegi tu unde se salvează și de unde se restaurează ----------
+  const backupName = () => 'pontaj-copie-' + todayStr() + '.json';
+  async function backup() {
+    const d = Local.load(); if (!d) return;
+    const json = JSON.stringify(d), name = backupName();
+    try {
+      if (window.showSaveFilePicker) {       // laptop (Chrome/Edge): alegi folderul și numele fișierului
+        const h = await showSaveFilePicker({ suggestedName: name, types: [{ description: 'Copie Pontaj', accept: { 'application/json': ['.json'] } }] });
+        const w = await h.createWritable(); await w.write(json); await w.close(); return toast('Copia de rezervă a fost salvată');
+      }
+      const file = new File([json], name, { type: 'application/json' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {       // telefon: meniul „Salvează în Fișiere / Drive / Trimite”
+        await navigator.share({ files: [file], title: 'Copie de rezervă Pontaj' }); return toast('Copia de rezervă a fost trimisă');
+      }
+    } catch (e) { if (e && e.name === 'AbortError') return; }                  // anulat de utilizator
+    const a = document.createElement('a'), url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));   // rezervă: descărcare obișnuită
+    a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000); toast('Copia de rezervă a fost descărcată');
+  }
+  // Restaurare: se alege fișierul din orice loc al dispozitivului (Fișiere, Drive, card SD…). Înlocuiește datele de pe dispozitiv.
+  function restore(first) {
+    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'application/json,.json,text/plain';
+    inp.onchange = async () => {
+      try {
+        const d = JSON.parse(await inp.files[0].text());
+        if (!d.pass || !C.validDoc(d.user)) throw 0;
+        if (!confirm(first ? 'Restaurezi datele din copie pe acest dispozitiv? Te vei autentifica cu emailul și parola din contul copiat.'
+                           : 'Înlocuiești TOATE datele de pe acest dispozitiv cu cele din copie?')) return;
+        Local.save({ pass: d.pass, user: d.user });
+        if (first) { store.del('pontaj.session'); renderAuth(); return toast('Copie restaurată — autentifică-te'); }
+        S.user = d.user; closeSheet(); initMonth(); renderMain(); toast('Datele au fost restaurate');
+      } catch (e) { toast((e && e.message) || 'Fișier de copie invalid.', true); }
+    };
+    inp.click();
+  }
+
+  // ---------- meniu ----------
+  function openMenu() {
+    const u = S.user;
+    openSheet(`<h3>${esc(u.name)}</h3><div class="sub">${esc(u.email)}</div>
+      <button class="menuitem" data-m="tura">Schimbă tura <span>›</span></button>
+      <button class="menuitem" data-m="today">Mergi la luna curentă <span>›</span></button>
+      <button class="menuitem" data-m="backup">Salvează o copie de rezervă… <span>›</span></button>
+      <button class="menuitem" data-m="restore">Restaurează dintr-o copie… <span>›</span></button>
+      <button class="menuitem" data-m="out" style="color:var(--danger)">Ieșire din cont <span>›</span></button>
+      <div class="row"><button class="btn" data-m="close">Închide</button></div>
+      <p class="note">Datele sunt doar pe acest dispozitiv. Pentru alt telefon sau laptop: salvează o copie aici, apoi restaureaz-o pe celălalt dispozitiv. Fă copii periodic.</p>
+      <p class="note">Calculele (normă, ore efectuate, suplimentare, reportări, evidențe) sunt automate și nu pot fi modificate; se modifică doar zilele din calendar.</p>`,
+    async e => {
+      const b = e.target.closest('[data-m]'); if (!b) return;
+      if (b.dataset.m === 'close') return closeSheet();
+      if (b.dataset.m === 'tura') return openTura();
+      if (b.dataset.m === 'backup') return backup();
+      if (b.dataset.m === 'restore') return restore();
+      if (b.dataset.m === 'today') { closeSheet(); initMonth(); renderMain(); return; }
+      if (b.dataset.m === 'out') {
+        if (!confirm('Ieși din cont? Datele rămân salvate; te autentifici din nou cu parola.')) return;
+        store.del('pontaj.session'); S.user = null; S.month = null; renderAuth();
+      }
+    });
+  }
+
+  boot();
+})();
+
+</script>
 </body>
 </html>
